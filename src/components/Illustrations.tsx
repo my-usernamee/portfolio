@@ -1,27 +1,24 @@
 // Line-art illustrations for the project cards. Paper background, ink strokes, one teal accent.
 const common = { stroke: "var(--ink)", strokeWidth: 1.6, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
-export function DeblurIllo({ className = "" }: { className?: string }) {
+export function ThermaLoopIllo({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 320 200" className={className} aria-hidden="true">
       <rect width="320" height="200" fill="var(--paper-3)" />
-      {/* blurry input */}
-      <g opacity="0.55">
-        <rect x="36" y="48" width="96" height="104" rx="6" {...common} strokeWidth={5} stroke="var(--graphite)" />
-        <path d="M60 128 L84 96 L100 116 L114 100 L124 128 Z" fill="var(--graphite)" opacity="0.35" />
-        <circle cx="106" cy="76" r="9" fill="var(--graphite)" opacity="0.35" />
-      </g>
-      {/* arrow through the network */}
-      <path d="M144 100 H176" {...common} />
-      <path d="M170 94 L176 100 L170 106" {...common} />
-      <rect x="150" y="70" width="8" height="60" rx="2" fill="var(--teal-bright)" opacity="0.6" />
-      <rect x="160" y="82" width="8" height="36" rx="2" fill="var(--teal-bright)" />
-      {/* sharp output */}
-      <rect x="188" y="48" width="96" height="104" rx="6" {...common} />
-      <path d="M212 128 L236 96 L252 116 L266 100 L276 128 Z" {...common} fill="var(--paper)" />
-      <circle cx="258" cy="76" r="9" {...common} fill="var(--teal-bright)" />
-      <text x="84" y="172" textAnchor="middle" fontFamily="var(--font-plex-mono)" fontSize="10" fill="var(--graphite)" letterSpacing="2">BLURRY</text>
-      <text x="236" y="172" textAnchor="middle" fontFamily="var(--font-plex-mono)" fontSize="10" fill="var(--teal)" letterSpacing="2">SHARP</text>
+      {/* three racks, the middle one is on the liquid loop */}
+      {[48, 128, 208].map((x) => (
+        <g key={x}>
+          <rect x={x} y="40" width="56" height="112" rx="4" {...common} fill="var(--paper)" />
+          {[52, 72, 92, 112, 132].map((y) => (
+            <rect key={y} x={x + 8} y={y} width="40" height="10" rx="2" {...common} fill={x === 128 ? "var(--teal-bright)" : "none"} />
+          ))}
+        </g>
+      ))}
+      {/* coolant loop */}
+      <path d="M144 40 V24 H288 V164 H168 V152" {...common} stroke="var(--teal)" strokeWidth={2.4} />
+      <circle cx="288" cy="96" r="12" {...common} fill="var(--paper)" />
+      <path d="M283 96 H293 M288 91 V101" {...common} />
+      <text x="156" y="184" textAnchor="middle" fontFamily="var(--font-plex-mono)" fontSize="10" fill="var(--teal)" letterSpacing="2">ONE RACK AT A TIME</text>
     </svg>
   );
 }
@@ -75,7 +72,7 @@ export function UrecaIllo({ className = "" }: { className?: string }) {
 }
 
 export const illustrations: Record<string, (p: { className?: string }) => React.JSX.Element> = {
-  deblur: DeblurIllo,
+  thermaloop: ThermaLoopIllo,
   shady: ShadyIllo,
   ureca: UrecaIllo,
 };

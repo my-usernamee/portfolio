@@ -1,7 +1,9 @@
+import Image from "next/image";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-type Props = { src: string; alt: string; className?: string; label?: string; mono?: boolean };
+// sizes: how wide the photo shows, so next/image serves a small file on phones. eager: above the fold.
+type Props = { src: string; alt: string; className?: string; label?: string; mono?: boolean; sizes?: string; eager?: boolean };
 
 // Server component: renders the photo when the file is in /public, otherwise a
 // hatched paper placeholder that names the file to drop in.
@@ -11,11 +13,10 @@ export function hasImage(src: string) {
 
 const isDev = process.env.NODE_ENV !== "production";
 
-export default function Photo({ src, alt, className = "", label, mono = false }: Props) {
+export default function Photo({ src, alt, className = "", label, mono = false, sizes = "(min-width: 768px) 33vw, 100vw", eager = false }: Props) {
   const exists = hasImage(src);
   if (exists) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={alt} className={`${className} ${mono ? "grayscale" : ""}`} loading="lazy" />;
+    return <Image src={src} alt={alt} fill sizes={sizes} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} className={`${className} ${mono ? "grayscale" : ""}`} />;
   }
   return (
     <div className={`ph-hatch relative h-full w-full ${className}`} role="img" aria-label={`${alt} (photo coming soon)`}>

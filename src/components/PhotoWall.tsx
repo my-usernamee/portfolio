@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { TravelPhoto } from "@/data/travel";
 
@@ -90,8 +91,7 @@ export default function PhotoWall({ photos }: { photos: TravelPhoto[] }) {
                 }
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt={`${p.place}, ${p.country}`} width={p.width} height={p.height} loading="lazy" decoding="async" className="block h-auto w-full" />
+              <Image src={p.src} alt={`${p.place}, ${p.country}`} width={p.width} height={p.height} sizes="(min-width: 1152px) 370px, (min-width: 768px) 33vw, 50vw" className="block h-auto w-full" />
               <figcaption className="cap">
                 <span className="display block text-base leading-tight sm:text-lg">{p.place}</span>
                 <span className="block font-mono text-[10px] tracking-[0.14em] opacity-90 sm:text-[11px] sm:tracking-[0.18em]">

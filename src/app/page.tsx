@@ -57,13 +57,14 @@ export default async function Home() {
               </a>
             ))}
           </div>
+
         </div>
 
         <div className="order-first md:order-none md:col-span-5 md:pl-6">
           <figure className="polaroid polaroid-hero lift relative mx-auto max-w-[250px] sm:max-w-[300px] md:ml-auto md:mr-2">
             <span className="tape" />
             <div className="relative aspect-[4/5] w-full overflow-hidden">
-              <Photo src={photo.src} alt={photo.alt} label="HARI" className="h-full w-full object-cover object-center" />
+              <Photo src={photo.src} alt={photo.alt} label="HARI" sizes="300px" eager className="h-full w-full object-cover object-center" />
             </div>
             <figcaption className="mt-3">
               <span className="display text-sm text-ink">{photo.caption}</span>
@@ -79,7 +80,7 @@ export default async function Home() {
 
       {/* teams */}
       <section className="mt-16 sm:mt-20" data-cursor="robot">
-        <div className="mb-6 flex items-baseline justify-between">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
           <h2 className="display text-3xl text-ink">teams</h2>
           <p className="font-mono text-xs text-dim">the robots i spend most weekends with</p>
         </div>
@@ -89,10 +90,10 @@ export default async function Home() {
               <article className="card lift flex h-full flex-col">
                 <div className="card-head">
                   <span>{t.what.toLowerCase()}</span>
-                  <span className="text-dim">since {t.since}</span>
+                  <span className="shrink-0 whitespace-nowrap text-dim">since {t.since}</span>
                 </div>
                 <div className="zoom relative aspect-[16/9] w-full border-b border-line">
-                  <Photo src={`/images/teams/${t.slug}.jpg`} alt={`${t.name} photo`} label={t.name.toUpperCase()} className="h-full w-full object-cover" />
+                  <Photo src={`/images/teams/${t.slug}.jpg`} alt={`${t.name} photo`} label={t.name.toUpperCase()} sizes="(min-width: 768px) 50vw, 100vw" className="h-full w-full object-cover" />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <span className="kind self-start">{t.role}</span>
@@ -130,9 +131,9 @@ export default async function Home() {
 
       {/* projects */}
       <section className="mt-16 sm:mt-20" data-cursor="code">
-        <div className="mb-6 flex items-baseline justify-between">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
           <h2 className="display text-3xl text-ink">things i&apos;ve built</h2>
-          <a href={profile.links.github} target="_blank" rel="noreferrer" className="link-under font-mono text-xs text-dim hover:text-ink">
+          <a href={profile.links.github} target="_blank" rel="noreferrer" className="link-under shrink-0 whitespace-nowrap font-mono text-xs text-dim hover:text-ink">
             more on github ↗
           </a>
         </div>

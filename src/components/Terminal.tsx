@@ -6,8 +6,8 @@ import { profile } from "@/data/profile";
 // Hidden terminal. Press ` (backtick) anywhere on a keyboard device. Type help, or click a command.
 const PAGES: Record<string, string> = { home: "/", "~": "/", writing: "/writing", interests: "/interests", climbing: "/climbing", f1: "/f1", photos: "/photos", travel: "/photos" };
 const LINKS: Record<string, string> = { github: profile.links.github, linkedin: profile.links.linkedin, medium: profile.links.medium, deepspeed: profile.links.team, mecatron: profile.links.mecatron, insta: "https://www.instagram.com/justgoupbruh" };
-const CHIPS = ["help", "race", "ls", "cd climbing", "cd f1", "cat resume", "open github", "whoami", "lap", "box", "q"];
-const COMMANDS = ["help", "race", "ls", "cd", "cat", "open", "whoami", "lap", "box", "clear", "exit"];
+const CHIPS = ["help", "race", "ls", "cd climbing", "cd f1", "cat resume", "open github", "whoami", "lap", "box", "verify", "q"];
+const COMMANDS = ["help", "race", "ls", "cd", "cat", "open", "whoami", "lap", "box", "verify", "clear", "exit"];
 
 type Line = { text: string; kind?: "in" | "out" | "err" | "hl" };
 
@@ -64,6 +64,7 @@ export default function Terminal() {
           { text: "race            drive the car yourself. ↑ ↓, down and back is a lap" },
           { text: "lap             a lap of the site" },
           { text: "box             box box box" },
+          { text: "verify          prove you're not a robot (or are)" },
           { text: "clear · q       the usual" },
         );
         break;
@@ -104,6 +105,12 @@ export default function Terminal() {
         print({ text: "lights out. ↑ ↓ to drive, down to the bottom and back up is one lap. q to quit.", kind: "hl" });
         setOpen(false);
         window.dispatchEvent(new CustomEvent("hari:race"));
+        break;
+      case "verify":
+      case "captcha":
+        print({ text: "running security check…" });
+        setOpen(false);
+        window.dispatchEvent(new CustomEvent("hari:gate"));
         break;
       case "box":
         print({ text: "box box box." }, { text: "…" }, { text: "no, stay out. stay out." });

@@ -115,7 +115,7 @@ for (const [file, meta] of Object.entries(manifest)) {
   console.log(`${file.padEnd(8)} -> ${entry.slug.padEnd(22)} ${entry.place}, ${entry.country} · ${entry.when || "?"}  [${entry.source}${hasGps ? `: ${geo?.city}, ${geo?.country}` : ""}] ${entry.width}x${entry.height}`);
 }
 
-const CC = { India: "IN", "Sri Lanka": "LK", Australia: "AU", China: "CN", Malaysia: "MY", Japan: "JP", "South Korea": "KR", Brunei: "BN", Singapore: "SG" };
+const CC = { India: "IN", "Sri Lanka": "LK", Australia: "AU", China: "CN", Malaysia: "MY", Japan: "JP", "South Korea": "KR", Brunei: "BN", Singapore: "SG", Nepal: "NP" };
 for (const e of entries) e.cc = CC[e.country] ?? "";
 entries.sort((a, b) => b.sort.localeCompare(a.sort));
 

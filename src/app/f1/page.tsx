@@ -7,6 +7,7 @@ import PageHeader from "@/components/PageHeader";
 import { getNextRace } from "@/lib/f1";
 import Photo from "@/components/Photo";
 import { fan, trips, wishlist } from "@/data/f1";
+import TeamRadio from "@/components/TeamRadio";
 
 export const metadata: Metadata = { title: "f1 trips" };
 
@@ -29,7 +30,7 @@ export default async function F1() {
                 <span className="text-dim">{t.year}</span>
               </div>
               <div className="zoom relative aspect-[4/3] w-full border-b border-line">
-                <Photo src={t.image} alt={`${t.gp} photo`} label={t.city.toUpperCase()} mono={false} className="h-full w-full object-cover" />
+                <Photo src={t.image} alt={`${t.gp} photo`} label={t.city.toUpperCase()} mono={false} eager className="h-full w-full object-cover" />
               </div>
               <div className="p-5">
                 <Circuit slug={t.slug} className="h-24 w-full" />
@@ -38,6 +39,7 @@ export default async function F1() {
                 <p className="mt-3 text-sm text-graphite">
                   <Hl>{t.note}</Hl>
                 </p>
+                <TeamRadio text={t.radio} />
               </div>
             </li>
           ))}

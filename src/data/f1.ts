@@ -1,4 +1,4 @@
-export type Trip = { slug: "marina-bay" | "albert-park" | "sepang"; gp: string; circuit: string; city: string; year: string; note: string; image: string };
+export type Trip = { slug: "marina-bay" | "albert-park" | "sepang"; gp: string; circuit: string; city: string; year: string; note: string; radio: string; image: string };
 
 export const trips: Trip[] = [
   {
@@ -7,7 +7,8 @@ export const trips: Trip[] = [
     circuit: "Marina Bay Street Circuit",
     city: "Singapore",
     year: "2024 · 2025",
-    note: "==Home race==. Night lights, humidity you can chew, and the walk from Bay Grandstand to the MRT at midnight.",
+    note: "==Home race==. Watched ==George win it== in 2025, under the lights in humidity you can chew.",
+    radio: "george is leading. i repeat, george is leading. nobody wake me up.",
     image: "/images/f1/singapore.jpg",
   },
   {
@@ -16,16 +17,18 @@ export const trips: Trip[] = [
     circuit: "Albert Park Circuit",
     city: "Melbourne",
     year: "2025",
-    note: "Season opener energy. Lake, parkland, and the ==loudest crowd on the calendar==.",
+    note: "Season opener. Saw Hadjar ==crash on the formation lap== of his first ever F1 race, before it had even started.",
+    radio: "did he just… on the formation lap? copy. that's racing.",
     image: "/images/f1/melbourne.jpg",
   },
   {
     slug: "sepang",
-    gp: "Sepang International Circuit",
-    circuit: "Sepang",
+    gp: "Bahrain Grand Prix in Malaysia",
+    circuit: "Sepang International Circuit",
     city: "Kuala Lumpur",
     year: "2026",
-    note: "The Hermann Tilke classic with the ==two long straights==. No F1 race here since 2017, so this one was a track visit.",
+    note: "==F1's first race at Sepang since 2017==, standing in as host for Bahrain. I was ==soaking wet== before the race even started.",
+    radio: "box box, i'm soaked. the lights haven't even gone out.",
     image: "/images/f1/sepang.jpg",
   },
 ];

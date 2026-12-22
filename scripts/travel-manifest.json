@@ -243,5 +243,27 @@
   "40.png": {
     "slug": "chopta-himalaya",
     "place": "Chopta, facing the Himalaya"
+  },
+  "boudhanath.jpg": {
+    "slug": "boudhanath",
+    "place": "Boudhanath Stupa, Kathmandu",
+    "country": "Nepal",
+    "year": "Dec 2026",
+    "seen": true,
+    "coords": {
+      "lat": 27.72,
+      "lon": 85.36
+    }
+  },
+  "annapurna.jpg": {
+    "slug": "annapurna",
+    "place": "Annapurna",
+    "country": "Nepal",
+    "year": "Dec 2026",
+    "seen": true,
+    "coords": {
+      "lat": 28.53,
+      "lon": 83.88
+    }
   }
 }

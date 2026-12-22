@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import PitLane from "./PitLane";
 import { CarSvg } from "./ScrollCar";
 
-const KEY = "hari-gate-passed";
+// Opt-in now: opens on the "hari:gate" event (footer "am i a robot?" or the terminal's verify), never on its own.
 
 type Kind = "car" | "sub" | "hold" | "tyre";
 
@@ -67,20 +67,11 @@ function makeGrid(): Kind[] {
 }
 
 const noop = () => () => {};
-const readGate = () => {
-  try {
-    return !localStorage.getItem(KEY);
-  } catch {
-    return false;
-  }
-};
 const readCoarse = () => (typeof window !== "undefined" ? window.matchMedia("(pointer: coarse), (max-width: 767px)").matches : false);
 
 export default function RobotGate() {
-  const shouldGate = useSyncExternalStore(noop, readGate, () => false);
   const coarse = useSyncExternalStore(noop, readCoarse, () => false);
-  const [dismissed, setDismissed] = useState(false);
-  const open = shouldGate && !dismissed;
+  const [open, setOpen] = useState(false);
   const [seed, setSeed] = useState(0);
   const grid = useMemo(() => makeGrid(), [seed]); // eslint-disable-line react-hooks/exhaustive-deps
   const [picked, setPicked] = useState<Set<number>>(new Set());
@@ -89,22 +80,30 @@ export default function RobotGate() {
   const [passed, setPassed] = useState(false);
 
   useEffect(() => {
+    const onOpen = () => {
+      setPicked(new Set());
+      setMsg(null);
+      setPassed(false);
+      setSeed((x) => x + 1);
+      setOpen(true);
+    };
+    window.addEventListener("hari:gate", onOpen);
+    return () => window.removeEventListener("hari:gate", onOpen);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
-  const close = () => {
-    try {
-      localStorage.setItem(KEY, "1");
-    } catch {
-      /* ignore */
-    }
-    setDismissed(true);
-  };
+  const close = () => setOpen(false);
 
   const toggle = (i: number) => {
     setMsg(null);
@@ -155,7 +154,7 @@ export default function RobotGate() {
   if (!open) return null;
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="gate-title" className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" onClick={(e) => e.target === e.currentTarget && close()} aria-labelledby="gate-title" className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm">
       <div className={`card w-full max-w-sm bg-paper p-5 ${shake ? "gate-shake" : ""}`}>
         <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-dim">
           <span>PIT LANE ENTRY</span>
@@ -178,7 +177,7 @@ export default function RobotGate() {
             </p>
             <div className="mt-2">
               <button type="button" onClick={close} className="link-under py-2 font-mono text-[11px] text-dim hover:text-ink">
-                skip, i&apos;m in a hurry
+                nah, close
               </button>
             </div>
           </>
@@ -214,7 +213,7 @@ export default function RobotGate() {
                   new tiles
                 </button>
                 <button type="button" onClick={close} className="link-under text-dim hover:text-ink">
-                  skip, i&apos;m in a hurry
+                  nah, close
                 </button>
               </div>
               <button
@@ -231,5 +230,13 @@ export default function RobotGate() {
         )}
       </div>
     </div>
+  );
+}
+
+export function GateButton({ className = "" }: { className?: string }) {
+  return (
+    <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("hari:gate"))} className={`link-under hover:text-ink ${className}`}>
+      am i a robot?
+    </button>
   );
 }
