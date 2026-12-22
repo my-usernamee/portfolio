@@ -582,33 +582,75 @@ html.dive .road-centre { stroke-dasharray: 2 10; }
 @media (prefers-reduced-motion: reduce) { .radio-bars.is-live i { animation: none; height: 8px; } }
 
 
-/* footer: rqt_graph-style link tree */
+/* footer: deep petronas band with a road + water strip, then an rqt_graph link tree */
+.site-foot {
+  --foot: #0e3a37;
+  --foot-line: rgba(244, 241, 235, 0.28);
+  background: var(--foot);
+  color: rgba(244, 241, 235, 0.86);
+  position: relative;
+  overflow: hidden;
+}
+.site-foot ::selection { background: var(--teal-bright); color: var(--ink); }
+.foot-dim { color: rgba(244, 241, 235, 0.72); }
+.foot-faint { color: rgba(244, 241, 235, 0.5); }
+.foot-rule { border-top: 1px solid var(--foot-line); }
+.site-foot .link-under { background-image: linear-gradient(var(--teal-bright), var(--teal-bright)); }
+
+/* scene: kerb, road with the f1tenth car, water with the sub */
+.foot-scene { position: relative; height: 132px; }
+.foot-kerb { height: 6px; background: repeating-linear-gradient(90deg, var(--teal-bright) 0 18px, var(--paper) 18px 36px); }
+.foot-road {
+  position: relative; height: 48px; background: #0a2b29;
+  background-image: repeating-linear-gradient(90deg, rgba(244, 241, 235, 0.45) 0 22px, transparent 22px 48px);
+  background-size: 100% 2px; background-repeat: repeat-x; background-position: 0 50%;
+  border-bottom: 2px solid rgba(244, 241, 235, 0.18);
+}
+.foot-car { position: absolute; top: 50%; left: 0; height: 26px; width: 48px; margin-top: -13px; animation: foot-drive 11s linear infinite; }
+.foot-car-body { position: absolute; left: 12px; top: -12px; width: 26px; height: 50px; transform: rotate(-90deg); }
+.foot-lidar { position: absolute; left: 46px; top: -7px; width: 64px; height: 40px; fill: rgba(0, 210, 190, 0.22); animation: foot-scan 0.9s ease-in-out infinite alternate; transform-origin: 0 50%; }
+@keyframes foot-drive { from { transform: translateX(-140px); } to { transform: translateX(calc(100vw + 40px)); } }
+@keyframes foot-scan { from { opacity: 0.35; transform: scaleX(0.85); } to { opacity: 1; transform: scaleX(1); } }
+
+.foot-water { position: relative; height: 76px; background: linear-gradient(#10505a, #0c3b40); overflow: hidden; }
+.foot-waves { position: absolute; top: -10px; left: 0; width: 200%; height: 20px; fill: #0a2b29; animation: foot-waves 9s linear infinite; }
+@keyframes foot-waves { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.foot-sub { position: absolute; top: 22px; right: 0; width: 96px; height: 36px; animation: foot-cruise 24s linear infinite; }
+.foot-sub-bob { position: relative; width: 100%; height: 100%; animation: foot-bob 3.2s ease-in-out infinite; }
+@keyframes foot-cruise { from { transform: translateX(160px); } to { transform: translateX(calc(-100vw - 160px)); } }
+@keyframes foot-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(6px) rotate(1deg); } }
+.foot-bubble { position: absolute; right: 4px; top: 14px; width: 6px; height: 6px; border-radius: 999px; border: 1.2px solid rgba(244, 241, 235, 0.7); animation: foot-bubble 2.4s ease-out infinite; }
+.foot-bubble:nth-of-type(2) { right: 10px; width: 4px; height: 4px; animation-delay: 0.8s; }
+.foot-bubble:nth-of-type(3) { right: 0; width: 5px; height: 5px; animation-delay: 1.6s; }
+@keyframes foot-bubble { 0% { transform: translate(0, 0); opacity: 0.9; } 100% { transform: translate(14px, -26px); opacity: 0; } }
+
+/* rqt_graph link tree, on the dark band */
 .rosg { display: flex; align-items: center; }
 .rosg-node {
-  position: relative; flex: none;
-  border: 1.6px solid var(--ink); border-radius: 999px;
-  background: var(--paper); padding: 0.55rem 1.1rem;
-  box-shadow: 3px 4px 0 rgba(21, 23, 26, 0.12);
+  position: relative; flex: none; color: var(--paper);
+  border: 1.6px solid var(--paper); border-radius: 999px;
+  background: rgba(244, 241, 235, 0.06); padding: 0.55rem 1.1rem;
+  box-shadow: 0 0 0 4px rgba(0, 210, 190, 0.12);
 }
-.rosg-node::after { content: ""; position: absolute; left: 100%; top: 50%; width: 22px; border-top: 1.6px solid var(--line-strong); }
+.rosg-node::after { content: ""; position: absolute; left: 100%; top: 50%; width: 22px; border-top: 1.6px solid var(--foot-line); }
 .rosg-topics { margin-left: 22px; }
 .rosg-topics li { position: relative; display: flex; align-items: center; padding: 0.22rem 0 0.22rem 40px; }
-.rosg-topics li::before { content: ""; position: absolute; left: 0; top: 50%; width: 32px; border-top: 1.6px solid var(--line-strong); }
-.rosg-topics li::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.6px solid var(--line-strong); }
+.rosg-topics li::before { content: ""; position: absolute; left: 0; top: 50%; width: 32px; border-top: 1.6px solid var(--foot-line); }
+.rosg-topics li::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.6px solid var(--foot-line); }
 .rosg-topics li:first-child::after { top: 50%; }
 .rosg-topics li:last-child::after { bottom: 50%; }
 .rosg-topic {
   position: relative;
-  border: 1px solid var(--line-strong); background: var(--paper-2);
+  border: 1px solid var(--foot-line); background: rgba(244, 241, 235, 0.05);
   padding: 0.2rem 0.55rem;
-  font-family: var(--font-plex-mono), monospace; font-size: 12px; color: var(--graphite);
+  font-family: var(--font-plex-mono), monospace; font-size: 12px; color: rgba(244, 241, 235, 0.85);
   transition: border-color 0.15s, color 0.15s, background 0.15s, transform 0.15s;
 }
-.rosg-topic::before { content: ""; position: absolute; right: 100%; top: 50%; margin-top: -4px; border: 4px solid transparent; border-left: 5px solid var(--line-strong); border-right: 0; margin-right: 2px; }
-.rosg-topics li:hover .rosg-topic, .rosg-topic:focus-visible { border-color: var(--teal); color: var(--ink); background: var(--paper); transform: translateX(2px); }
+.rosg-topic::before { content: ""; position: absolute; right: 100%; top: 50%; margin-top: -4px; margin-right: 2px; border: 4px solid transparent; border-left: 5px solid var(--foot-line); border-right: 0; }
+.rosg-topics li:hover .rosg-topic, .rosg-topic:focus-visible { border-color: var(--teal-bright); color: var(--paper); background: rgba(0, 210, 190, 0.14); transform: translateX(2px); }
 .rosg-pkt {
   position: absolute; left: -3px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
-  border-radius: 999px; background: var(--teal-bright); opacity: 0;
+  border-radius: 999px; background: var(--teal-bright); opacity: 0; box-shadow: 0 0 8px var(--teal-bright);
   animation: rosg-pkt 7s linear infinite; animation-delay: calc(var(--i) * 1s);
 }
 .rosg-topics li:hover .rosg-pkt { animation: rosg-pkt-now 0.5s ease-out infinite; }
@@ -616,4 +658,10 @@ html.dive .road-centre { stroke-dasharray: 2 10; }
 @keyframes rosg-pkt-now { from { transform: translateX(0); opacity: 1; } to { transform: translateX(32px); opacity: 0.2; } }
 .rosg-live { width: 7px; height: 7px; border-radius: 999px; background: var(--teal-bright); animation: rosg-live 2s ease-out infinite; }
 @keyframes rosg-live { 0% { box-shadow: 0 0 0 0 rgba(0, 210, 190, 0.55); } 80%, 100% { box-shadow: 0 0 0 7px rgba(0, 210, 190, 0); } }
-@media (prefers-reduced-motion: reduce) { .rosg-pkt, .rosg-topics li:hover .rosg-pkt, .rosg-live { animation: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .foot-car, .foot-lidar, .foot-waves, .foot-sub, .foot-sub-bob, .foot-bubble, .rosg-pkt, .rosg-topics li:hover .rosg-pkt, .rosg-live { animation: none; }
+  .foot-car { transform: translateX(18vw); }
+  .foot-sub { transform: translateX(-30vw); }
+  .foot-bubble { opacity: 0; }
+}

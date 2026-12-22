@@ -235,7 +235,7 @@ export default function RobotGate() {
 
 export function GateButton({ className = "" }: { className?: string }) {
   return (
-    <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("hari:gate"))} className={`link-under hover:text-ink ${className}`}>
+    <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("hari:gate"))} className={`link-under ${className || "hover:text-ink"}`}>
       am i a robot?
     </button>
   );
